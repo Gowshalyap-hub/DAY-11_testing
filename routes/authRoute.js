@@ -100,8 +100,8 @@ Router.post("/login", async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
 
         if(!isMatch){
-            return res.status(400).json({
-                msg:"Invalid email or password"
+            return res.status(401).json({
+                msg:"Invalid credentials"
             });
         }
 
@@ -112,6 +112,13 @@ Router.post("/login", async (req, res) => {
             {expiresIn:process.env.JWT_EXPIRES_IN||"1d"}
         );
         
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+        });
+
         res.status(200).json({
             msg:"Login successful",
             token,
