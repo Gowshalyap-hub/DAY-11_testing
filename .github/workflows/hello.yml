@@ -2,7 +2,7 @@ name: First GitHub Action Workflow
 on:
   push:
     branches: 
-      - main 
+      - main
 
 jobs:
   hello:
@@ -17,4 +17,3 @@ jobs:
       - name: Display files
         run: ls -la
 
-        
