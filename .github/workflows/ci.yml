@@ -32,5 +32,5 @@ jobs:
       - name: Run Jest tests
         run: npm test
         env:
-          MONGODB_URI:${{secrets.MONGO_URI}}
-          JWT_SECRET:${{secrets.JWT_SECRET}}
+          MONGODB_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
