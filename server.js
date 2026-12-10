@@ -16,6 +16,14 @@ const startServer = async()=>{
         process.exit(1);
     }
 };
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Password Hash Backend API is running!",
+    port: 5000
+  });
+});
+
 
 startServer();
 
