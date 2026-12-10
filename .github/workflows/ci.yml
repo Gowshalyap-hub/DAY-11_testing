@@ -1,0 +1,45 @@
+name: PulseWOrks AI cI
+
+on:
+  push:
+    branches: 
+      - main
+      -develop
+
+  pull_request:
+    branches:
+      - main
+      -develop
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name:Backend Jest Tests
+    runs-on: ubuntu-latest
+    steps:
+    # 1. Download project files from GitHub repository
+      - name: Checkout repository 
+        uses: actions/checkout@v4
+    #2. install Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+    #3. Install porject dependencies
+      - name: Install dependencies
+        run: npm install
+
+
+    #4. create .env.test file
+      - name: Create test environment 
+        run: touch .env.test
+
+    #5.execute Jest tests cases
+      - name: Run Jest tests
+        run: npm test
+        env:
+          MONGODB_URI: ${{secrets.MONGODB_URI}}
+          JWT_SECRET: ${{secrets.JWT_SECRET}}
