@@ -1,4 +1,5 @@
-name: First GitHub Action Workflow
+name: First Github Actions Workflow
+
 on:
   push:
     branches: 
@@ -8,12 +9,11 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Print Hello World
-        run: echo "Hello, from github Actions!"
+      - name: Print message
+        run: echo "Hello from GitHub Actions"
 
-      - name: Display Current directory
+      - name: Display current directory
         run: pwd
 
-      - name: Display files
+      - name: Display current directory
         run: ls -la
-

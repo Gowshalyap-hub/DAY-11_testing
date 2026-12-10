@@ -1,11 +1,10 @@
-name:First Github Actions Workflow
-
+name: pulsework AI
 on:
   push:
     branches: 
       - main
 
-job:
+jobs:
   backend-tests:
     name: Backend Jest Tests
 
